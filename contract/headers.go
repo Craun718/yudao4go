@@ -16,3 +16,10 @@ const (
 	// RPCAPIPrefix 服务间调用的接口前缀，对应 Java 的 RpcConstants.RPC_API_PREFIX。
 	RPCAPIPrefix = "/rpc-api"
 )
+
+const (
+	// HeaderVersion 灰度版本号请求头，对应网关 GrayLoadBalancer。
+	HeaderVersion = "version"
+	// HeaderTag 环境标签请求头，对应网关 EnvUtils。
+	HeaderTag = "tag"
+)
