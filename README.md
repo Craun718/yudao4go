@@ -1,8 +1,24 @@
 # yudao-go
 
-`yudao-cloud` 的 Go 公共基座库（基于 Kratos v3）：提供适配器、中间件与公共基础设施代码，使新的 Go 微服务可以无缝接入 `yudao-cloud` 的 Nacos 注册配置、网关 `login-user` 鉴权、行级多租户、灰度路由与内部 RPC 体系。
+[![CI](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-> 本仓库仅提供公共代码基座，不含任何业务微服务实现。
+`yudao-go` 是面向 `yudao-cloud` 的 Go 公共库。它帮助基于 Kratos v3 的微服务使用 Nacos 注册发现与配置、解析网关注入的登录身份、校验权限、隔离租户数据，并通过服务发现和灰度规则调用内部服务。
+
+## 快速接入
+
+需要 Go 1.26 或更新版本。在已初始化 Go module 的业务服务目录执行以下命令：
+
+```bash
+# 在业务服务目录克隆依赖
+git clone https://github.com/Craun718/yudao-go.git ../yudao-go
+go mod edit -replace=yudao4go.natsuu.top=../yudao-go
+go get yudao4go.natsuu.top/contract
+```
+
+在业务代码中导入 `yudao4go.natsuu.top/contract`，即可使用与 `yudao-cloud` 对齐的 `CommonResult[T]`、`PageResult[T]` 和 `LoginUser`。完整服务组装示例见 [接入指南](docs/integration.md) 和 [组装冒烟测试](internal/smoke/integration_wiring_test.go)。
+
+接入真实环境时，准备可访问的 Nacos 2.x。使用权限、角色或租户远程校验时，还需要可发现的 `system-server`。`login-user` 由可信网关注入，服务入口的信任边界见 [接入约定](docs/conventions.md)。
 
 ## 包一览
 
@@ -25,16 +41,16 @@
 | `mq` | 不绑定具体 Broker 的 `Publisher`/`Subscriber` 抽象与租户头透传 |
 | `observability` | OpenTelemetry 初始化与自动附带 `trace_id`/`tenant_id`/`user_id` 的 `slog.Handler` |
 
-## 文档与验证
+## 文档
 
 - [接入指南](docs/integration.md)
 - [接入约定与规范](docs/conventions.md)
 - [Kratos v3 冒烟结论](docs/kratos-v3-notes.md)
 
-```bash
-# 编译、vet 与竞态测试
-make check
+## 持续集成
 
-# Nacos 2.x 集成测试（需先 docker compose -f docker-compose.test.yml up -d）
-go test -tags=integration ./nacos/...
-```
+[GitHub Actions](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml) 在推送和拉取请求时运行 `make check`，覆盖编译、`go vet` 和全包竞态测试。独立的集成测试作业通过 Docker Compose 启动 Nacos 2.4.3，验证服务注册发现与配置读取。
+
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE)。

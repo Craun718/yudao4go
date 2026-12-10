@@ -4,16 +4,10 @@
 
 ## 1. 引入依赖
 
-若暂未部署私有 Go proxy / vanities 域名，可在业务服务 `go.mod` 中配置：
-
-```text
-GOPRIVATE=yudao4go.natsuu.top
-```
-
-并在开发机使用本地 `replace`（或指向私有 Git 仓库）：
+按 [README 的接入步骤](../README.md#快速接入) 将 `yudao-go` 克隆到业务服务目录旁，并在业务服务的 `go.mod` 中添加：
 
 ```go
-replace yudao4go.natsuu.top => /Users/sander/coding/lib/yudao-go
+replace yudao4go.natsuu.top => ../yudao-go
 ```
 
 ## 2. 典型服务组装代码
