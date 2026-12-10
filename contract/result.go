@@ -47,3 +47,8 @@ func (r CommonResult[T]) CheckedData() (T, error) {
 	}
 	return r.Data, nil
 }
+
+// Result 是所有 CommonResult[T] 的标记接口，用于判断某个值是否已经是统一响应，避免重复包装。
+type Result interface{ isCommonResult() }
+
+func (CommonResult[T]) isCommonResult() {}
