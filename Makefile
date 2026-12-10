@@ -1,0 +1,6 @@
+.PHONY: check test
+check:
+	go build ./...
+	go vet ./...
+	go test ./... -race
+test: check
