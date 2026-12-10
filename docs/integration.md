@@ -62,7 +62,7 @@ _ = app
 
 ## 3. yudao-gateway 路由配置
 
-在 `yudao-gateway` 的 `application.yaml`（或 Nacos 动态路由）添加：
+Kratos 的 Nacos 注册器会给 HTTP 服务名追加 `.http`。在 `yudao-gateway` 的 `application.yaml`（或 Nacos 动态路由）中使用实际注册名 `demo-server.http`：
 
 ```yaml
 spring:
@@ -70,21 +70,21 @@ spring:
     gateway:
       routes:
         - id: demo-admin-api
-          uri: grayLb://demo-server
+          uri: grayLb://demo-server.http
           predicates:
             - Path=/admin-api/demo/**
         - id: demo-app-api
-          uri: grayLb://demo-server
+          uri: grayLb://demo-server.http
           predicates:
             - Path=/app-api/demo/**
 ```
 
 ## 4. Java 侧通过 Feign 调用 Go 服务
 
-Go 服务注册为 `demo-server` 并暴露 `/rpc-api/demo/ping` 后，Java 侧直接定义 Feign 接口：
+Go 服务注册为 `demo-server.http` 并暴露 `/rpc-api/demo/ping` 后，Java 侧可定义 Feign 接口：
 
 ```java
-@FeignClient(name = "demo-server")
+@FeignClient(name = "demo-server.http")
 public interface DemoApi {
     @GetMapping("/rpc-api/demo/ping")
     CommonResult<String> ping(@RequestParam("name") String name);

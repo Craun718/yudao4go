@@ -49,19 +49,20 @@ func TestIntegrationRegistryLifecycle(t *testing.T) {
 		_ = reg.Deregister(context.Background(), si)
 	})
 
-	// 等待 Nacos 服务列表同步
+	// Kratos 将协议后缀添加到注册名，发现时使用完整的 Nacos 服务名。
+	serviceName := si.Name + ".http"
 	var found []*registry.ServiceInstance
+	var lookupErr error
 	deadline := time.Now().Add(10 * time.Second)
 	for time.Now().Before(deadline) {
-		list, err := reg.GetService(ctx, si.Name)
-		if err == nil && len(list) > 0 {
-			found = list
+		found, lookupErr = reg.GetService(ctx, serviceName)
+		if lookupErr == nil && len(found) > 0 {
 			break
 		}
 		time.Sleep(500 * time.Millisecond)
 	}
-	if len(found) == 0 {
-		t.Fatalf("service %s not discovered in time", si.Name)
+	if lookupErr != nil || len(found) == 0 {
+		t.Fatalf("service %s not discovered in time: %v", serviceName, lookupErr)
 	}
 	if found[0].Metadata[MetadataVersion] != "1.2.3" || found[0].Metadata[MetadataTag] != "it" {
 		t.Fatalf("unexpected metadata: %+v", found[0].Metadata)
@@ -79,10 +80,11 @@ func TestIntegrationConfigSource(t *testing.T) {
 		t.Fatal(err)
 	}
 	dataID := DefaultDataID("yudao-go-it", "test")
+	const content = "app:\n  name: yudao-go-it\n"
 	ok, err := cli.PublishConfig(vo.ConfigParam{
 		DataId:  dataID,
 		Group:   DefaultGroup,
-		Content: "app:\n  name: yudao-go-it\n",
+		Content: content,
 		Type:    "yaml",
 	})
 	if err != nil || !ok {
@@ -93,8 +95,16 @@ func TestIntegrationConfigSource(t *testing.T) {
 	})
 
 	src := NewConfigSourceWithClient(cli, DefaultGroup, dataID)
-	kvs, err := src.Load()
-	if err != nil || len(kvs) != 1 || string(kvs[0].Value) == "" {
-		t.Fatalf("Load: err=%v kvs=%+v", err, kvs)
+	// 配置发布成功后，Nacos 仍需要将变更同步到查询缓存。
+	deadline := time.Now().Add(10 * time.Second)
+	for {
+		kvs, err := src.Load()
+		if err == nil && len(kvs) == 1 && string(kvs[0].Value) == content {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("Load did not return published config %s: err=%v, entries=%d", dataID, err, len(kvs))
+		}
+		time.Sleep(250 * time.Millisecond)
 	}
 }
