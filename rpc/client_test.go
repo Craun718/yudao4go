@@ -13,9 +13,9 @@ import (
 	"github.com/go-kratos/kratos/v3/transport"
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/gray"
-	"yudao4go.natsuu.top/middleware/loginuser"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/gray"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
 )
 
 type fakeHeader http.Header

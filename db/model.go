@@ -8,7 +8,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/plugin/soft_delete"
 
-	"yudao4go.natsuu.top/middleware/loginuser"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
 )
 
 // BaseModel 通用基础字段，对应 Java 的 BaseDO（含 0/1 标记逻辑删除）。

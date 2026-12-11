@@ -14,7 +14,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 const defaultColumn = "tenant_id"

@@ -1,4 +1,4 @@
-# yudao-go examples
+# yudao4go examples
 
 本目录包含两类示例：
 
@@ -27,7 +27,7 @@ git -C examples/yudao-cloud rev-parse HEAD
 `demo` 的 `go.mod` 使用：
 
 ```text
-replace yudao4go.natsuu.top => ../..
+replace github.com/Craun718/yudao4go => ../..
 ```
 
 默认读取 `application.yaml` 与 `application-local.yaml`。`nacos.addr` 为空时使用本地直连 `system-server`；非空时启用 Nacos 注册发现与配置中心。示例暴露：

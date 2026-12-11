@@ -9,7 +9,7 @@ import (
 	_ "github.com/go-kratos/kratos/v3/encoding/json" // 注册 json codec
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 const contentTypeJSON = "application/json;charset=UTF-8"

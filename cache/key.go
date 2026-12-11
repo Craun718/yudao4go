@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 // KeyBuilder 按多租户规则生成缓存 Key。

@@ -12,11 +12,11 @@ import (
 
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	"yudao4go.natsuu.top/contract"
-	loginuser "yudao4go.natsuu.top/middleware/loginuser"
-	"yudao4go.natsuu.top/rpc"
-	"yudao4go.natsuu.top/rpc/system"
-	tenant "yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/contract"
+	loginuser "github.com/Craun718/yudao4go/middleware/loginuser"
+	"github.com/Craun718/yudao4go/rpc"
+	"github.com/Craun718/yudao4go/rpc/system"
+	tenant "github.com/Craun718/yudao4go/tenant"
 )
 
 type recordingValidator struct {

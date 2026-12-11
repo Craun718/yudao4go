@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 type memBroker struct {

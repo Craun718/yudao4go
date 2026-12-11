@@ -9,7 +9,7 @@ import (
 	"github.com/go-kratos/kratos/v3/selector"
 	"github.com/go-kratos/kratos/v3/transport"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 const hostNamePlaceholder = "${HOSTNAME}"

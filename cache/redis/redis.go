@@ -9,7 +9,7 @@ import (
 
 	goredis "github.com/redis/go-redis/v9"
 
-	"yudao4go.natsuu.top/cache"
+	"github.com/Craun718/yudao4go/cache"
 )
 
 // ErrMiss 表示缓存键不存在或已过期。

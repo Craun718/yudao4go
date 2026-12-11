@@ -3,7 +3,7 @@ package db
 import (
 	"gorm.io/gorm"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 // Paginate 执行分页查询并返回 contract.PageResult[T]。

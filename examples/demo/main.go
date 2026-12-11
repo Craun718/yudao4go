@@ -11,17 +11,17 @@ import (
 	"github.com/go-kratos/kratos/v3/registry"
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	yconfig "yudao4go.natsuu.top/config"
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/errs"
-	"yudao4go.natsuu.top/gray"
-	"yudao4go.natsuu.top/middleware/loginuser"
-	"yudao4go.natsuu.top/middleware/permission"
-	ymiddleware "yudao4go.natsuu.top/middleware/tenant"
-	"yudao4go.natsuu.top/nacos"
-	"yudao4go.natsuu.top/rpc"
-	"yudao4go.natsuu.top/rpc/system"
-	tenant "yudao4go.natsuu.top/tenant"
+	yconfig "github.com/Craun718/yudao4go/config"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/errs"
+	"github.com/Craun718/yudao4go/gray"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
+	"github.com/Craun718/yudao4go/middleware/permission"
+	ymiddleware "github.com/Craun718/yudao4go/middleware/tenant"
+	"github.com/Craun718/yudao4go/nacos"
+	"github.com/Craun718/yudao4go/rpc"
+	"github.com/Craun718/yudao4go/rpc/system"
+	tenant "github.com/Craun718/yudao4go/tenant"
 )
 
 const (

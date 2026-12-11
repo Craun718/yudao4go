@@ -7,8 +7,8 @@ import (
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/middleware/loginuser"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
 )
 
 type sampleItem struct {

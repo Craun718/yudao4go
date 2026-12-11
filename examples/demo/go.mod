@@ -3,8 +3,8 @@ module example.com/yudao-demo
 go 1.26.0
 
 require (
+	github.com/Craun718/yudao4go v0.1.0
 	github.com/go-kratos/kratos/v3 v3.0.0
-	yudao4go.natsuu.top v0.0.0-00010101000000-000000000000
 )
 
 require (
@@ -75,4 +75,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace yudao4go.natsuu.top => ../..
+replace github.com/Craun718/yudao4go => ../..

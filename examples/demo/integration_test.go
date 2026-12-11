@@ -14,8 +14,8 @@ import (
 
 	"github.com/go-kratos/kratos/v3/registry"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/nacos"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/nacos"
 )
 
 func testNacosConfig() nacos.Config {

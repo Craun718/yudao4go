@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"strconv"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/rpc"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/rpc"
 )
 
 // ServiceName system 服务在 Nacos 注册的名称。

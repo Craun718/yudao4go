@@ -20,9 +20,9 @@ import (
 	"github.com/go-kratos/kratos/v3/transport"
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/gray"
-	"yudao4go.natsuu.top/middleware/loginuser"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/gray"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
 )
 
 // HeaderInjector 用于向出站 RPC 请求注入自定义上下文头（例如由 tenant 包注入 tenant-id）。

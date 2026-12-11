@@ -6,7 +6,7 @@ import (
 
 	kerrors "github.com/go-kratos/kratos/v3/errors"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 // ReasonServiceError 是由 *contract.ServiceError 转成 Kratos 错误时使用的 reason。

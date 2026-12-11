@@ -8,8 +8,8 @@ import (
 
 	"go.opentelemetry.io/otel/trace"
 
-	"yudao4go.natsuu.top/middleware/loginuser"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 // ContextHandler 包装任意 slog.Handler，自动从 context 提取 trace_id、span_id、tenant_id 与 user_id。

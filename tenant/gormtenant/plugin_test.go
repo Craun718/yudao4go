@@ -8,9 +8,9 @@ import (
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
 
-	"yudao4go.natsuu.top/db"
-	"yudao4go.natsuu.top/tenant"
-	"yudao4go.natsuu.top/tenant/gormtenant"
+	"github.com/Craun718/yudao4go/db"
+	"github.com/Craun718/yudao4go/tenant"
+	"github.com/Craun718/yudao4go/tenant/gormtenant"
 )
 
 type orderDO struct {

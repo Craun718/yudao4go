@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 type fakeHeader http.Header

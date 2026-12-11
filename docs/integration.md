@@ -1,13 +1,13 @@
 # Go 服务接入 yudao-cloud 指南
 
-本指南说明如何在基于 Kratos v3 的 Go 微服务中组装 `yudao4go.natsuu.top` 的各个模块。
+本指南说明如何在基于 Kratos v3 的 Go 微服务中组装 `github.com/Craun718/yudao4go` 的各个模块。
 
 ## 1. 引入依赖
 
-按 [README 的接入步骤](../README.md#快速接入) 将 `yudao-go` 克隆到业务服务目录旁，并在业务服务的 `go.mod` 中添加：
+发布 `v0.1.0` 后，在业务服务模块中安装依赖。
 
-```go
-replace yudao4go.natsuu.top => ../yudao-go
+```bash
+go get github.com/Craun718/yudao4go@v0.1.0
 ```
 
 完整可运行示例见 [examples/demo](../examples/demo)。它使用独立 Go module、本地 `replace`、`application.yaml` + `application-local.yaml`，并覆盖本地直连与 Nacos 两种模式。

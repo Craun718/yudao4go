@@ -11,9 +11,9 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/middleware/loginuser"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 func TestInitTracingAndContextLogger(t *testing.T) {

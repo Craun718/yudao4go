@@ -1,4 +1,4 @@
-module yudao4go.natsuu.top
+module github.com/Craun718/yudao4go
 
 go 1.26.0
 

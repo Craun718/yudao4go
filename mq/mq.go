@@ -6,8 +6,8 @@ import (
 	"context"
 	"strconv"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 // Message 表示一条待发布或已消费的通用消息。

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 func TestKeyBuilder(t *testing.T) {

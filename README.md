@@ -1,22 +1,19 @@
-# yudao-go
+# yudao4go
 
-[![CI](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml)
+[![CI](https://github.com/Craun718/yudao4go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Craun718/yudao4go/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-`yudao-go` 是为在 [yudao-cloud](https://github.com/YunaiV/yudao-cloud) 中接入 Go 微服务设计的公共库。目前适配 `yudao-cloud` `v2026.10`（JDK 8/11）。它帮助基于 Kratos v3 的微服务使用 Nacos 注册发现与配置、解析网关注入的登录身份、校验权限、隔离租户数据，并通过服务发现和灰度规则调用内部服务。
+`yudao4go` 是为在 [yudao-cloud](https://github.com/YunaiV/yudao-cloud) 中接入 Go 微服务设计的公共库。目前适配 `yudao-cloud` `v2026.10`（JDK 8/11）。它帮助基于 Kratos v3 的微服务使用 Nacos 注册发现与配置、解析网关注入的登录身份、校验权限、隔离租户数据，并通过服务发现和灰度规则调用内部服务。
 
 ## 快速接入
 
-需要 Go 1.26 或更新版本。在已初始化 Go module 的业务服务目录执行以下命令：
+需要 Go 1.26 或更新版本。发布 `v0.1.0` 后，在已初始化 Go module 的业务服务目录执行以下命令：
 
 ```bash
-# 在业务服务目录克隆依赖
-git clone https://github.com/Craun718/yudao-go.git ../yudao-go
-go mod edit -replace=yudao4go.natsuu.top=../yudao-go
-go get yudao4go.natsuu.top/contract
+go get github.com/Craun718/yudao4go@v0.1.0
 ```
 
-在业务代码中导入 `yudao4go.natsuu.top/contract`，即可使用与 `yudao-cloud` 对齐的 `CommonResult[T]`、`PageResult[T]` 和 `LoginUser`。完整服务组装示例见 [接入指南](docs/integration.md) 和 [组装冒烟测试](internal/smoke/integration_wiring_test.go)。
+在业务代码中导入 `github.com/Craun718/yudao4go/contract`，即可使用与 `yudao-cloud` 对齐的 `CommonResult[T]`、`PageResult[T]` 和 `LoginUser`。完整服务组装示例见 [接入指南](docs/integration.md) 和 [组装冒烟测试](internal/smoke/integration_wiring_test.go)。
 
 可运行的独立业务服务示例见 [examples/demo](examples/demo)，`yudao-cloud` 源码备份见 [examples/README.md](examples/README.md)。
 
@@ -38,8 +35,9 @@ go get yudao4go.natsuu.top/contract
 | `rpc/system` | `system-server` 租户校验与权限 RPC 封装 |
 | `tenant` | 租户上下文、`RunIgnore`/`RunAs`、`HeaderInjector` 与带缓存的 `CachedValidator` |
 | `tenant/gormtenant` | `gorm.Plugin` 行级多租户自动过滤与自动填充 |
-| `db` | `BaseModel`/`TenantModel`、审计字段回调与 `Paginate[T]` |
+| `db` | GORM 初始化、`BaseModel`/`TenantModel`、审计字段回调与 `Paginate[T]` |
 | `cache` | 多租户感知缓存 Key 构造规则 |
+| `cache/redis` | 单机 Redis 初始化与支持 TTL 的多租户 JSON 缓存 |
 | `mq` | 不绑定具体 Broker 的 `Publisher`/`Subscriber` 抽象与租户头透传 |
 | `observability` | OpenTelemetry 初始化与自动附带 `trace_id`/`tenant_id`/`user_id` 的 `slog.Handler` |
 
@@ -52,7 +50,7 @@ go get yudao4go.natsuu.top/contract
 
 ## 持续集成
 
-[GitHub Actions](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml) 在推送和拉取请求时运行 `make check`，覆盖编译、`go vet` 和全包竞态测试。独立的集成测试作业通过 Docker Compose 启动 Nacos 2.4.3，验证服务注册发现与配置读取。
+[GitHub Actions](https://github.com/Craun718/yudao4go/actions/workflows/ci.yml) 在推送和拉取请求时运行 `make check`，覆盖编译、`go vet` 和全包竞态测试。独立的集成测试作业通过 Docker Compose 启动 Nacos 2.4.3，验证服务注册发现与配置读取。
 
 ## 许可证
 

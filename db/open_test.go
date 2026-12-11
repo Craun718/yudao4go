@@ -9,9 +9,9 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/middleware/loginuser"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 type testPlugin struct{ initialized bool }

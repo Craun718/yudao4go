@@ -8,8 +8,8 @@ import (
 
 	"github.com/go-kratos/kratos/v3/transport"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/rpc"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/rpc"
 )
 
 // ErrMissingTenantID 当上下文中既没有租户编号也没有开启忽略标记时返回。

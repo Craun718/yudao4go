@@ -6,7 +6,7 @@ import (
 
 	kconfig "github.com/go-kratos/kratos/v3/config"
 
-	yconfig "yudao4go.natsuu.top/config"
+	yconfig "github.com/Craun718/yudao4go/config"
 
 	"github.com/nacos-group/nacos-sdk-go/v2/clients/config_client"
 	"github.com/nacos-group/nacos-sdk-go/v2/vo"

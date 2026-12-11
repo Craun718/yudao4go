@@ -10,8 +10,8 @@ import (
 
 	"github.com/go-kratos/kratos/v3/middleware"
 
-	"yudao4go.natsuu.top/contract"
-	"yudao4go.natsuu.top/middleware/loginuser"
+	"github.com/Craun718/yudao4go/contract"
+	"github.com/Craun718/yudao4go/middleware/loginuser"
 )
 
 // Checker 权限校验接口，*rpc/system.Client 直接满足该接口。

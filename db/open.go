@@ -9,7 +9,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"yudao4go.natsuu.top/tenant/gormtenant"
+	"github.com/Craun718/yudao4go/tenant/gormtenant"
 )
 
 // PoolOptions 配置 SQL 连接池。零值保留 database/sql 的默认设置。

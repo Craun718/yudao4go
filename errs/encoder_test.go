@@ -12,7 +12,7 @@ import (
 
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
-	"yudao4go.natsuu.top/contract"
+	"github.com/Craun718/yudao4go/contract"
 )
 
 func newServer(t *testing.T) *khttp.Server {

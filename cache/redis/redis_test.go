@@ -9,8 +9,8 @@ import (
 
 	goredis "github.com/redis/go-redis/v9"
 
-	"yudao4go.natsuu.top/cache"
-	"yudao4go.natsuu.top/tenant"
+	"github.com/Craun718/yudao4go/cache"
+	"github.com/Craun718/yudao4go/tenant"
 )
 
 func TestJSON(t *testing.T) {
