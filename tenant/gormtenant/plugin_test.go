@@ -1,4 +1,4 @@
-package gormtenant
+package gormtenant_test
 
 import (
 	"context"
@@ -10,6 +10,7 @@ import (
 
 	"yudao4go.natsuu.top/db"
 	"yudao4go.natsuu.top/tenant"
+	"yudao4go.natsuu.top/tenant/gormtenant"
 )
 
 type orderDO struct {
@@ -38,7 +39,7 @@ func openTestDB(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := gdb.Use(New(WithIgnoreTables("ignored_cfgs"))); err != nil {
+	if err := gdb.Use(gormtenant.New(gormtenant.WithIgnoreTables("ignored_cfgs"))); err != nil {
 		t.Fatal(err)
 	}
 	if err := gdb.AutoMigrate(&orderDO{}, &globalDictDO{}, &ignoredCfgDO{}); err != nil {

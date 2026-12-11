@@ -96,3 +96,32 @@ public interface DemoApi {
     CommonResult<String> ping(@RequestParam("name") String name);
 }
 ```
+
+## 数据库与 Redis
+
+数据库驱动由业务模块按需安装。PostgreSQL 使用 `gorm.io/driver/postgres`，MySQL 使用 `gorm.io/driver/mysql`。把驱动创建的 Dialector 交给 `db.Open`。
+
+```go
+gdb, err := db.Open(ctx, postgres.Open(dsn), db.OpenOptions{
+    Pool: db.PoolOptions{
+        MaxOpenConns:    20,
+        MaxIdleConns:    5,
+        ConnMaxLifetime: 30 * time.Minute,
+    },
+    // Logger 接收 GORM logger，Plugins 接收 OTel tracing 等 GORM 插件。
+})
+```
+
+`db.Open` 会验证连接、注册租户插件与审计回调。通过 `TenantOptions` 可以配置全局表或自定义租户列。业务查询应通过 `gdb.WithContext(ctx)` 传递租户与登录用户，服务退出时通过 `gdb.DB()` 取得连接池并关闭。
+
+单机 Redis 使用 `github.com/redis/go-redis/v9` 的连接选项。以下示例中的 `cacheredis` 指本模块的 `cache/redis` 包，`goredis` 指 go-redis。
+
+```go
+client, err := cacheredis.Open(ctx, goredis.Options{Addr: redisAddr},
+    cache.WithIgnorePrefixes("dict_data"))
+// 成功创建后，由服务在退出时调用 client.Close()。
+err = client.SetJSON(ctx, "order", order, 5*time.Minute, orderID)
+err = client.GetJSON(ctx, "order", &order, orderID)
+```
+
+JSON 读写沿用 `cache.KeyBuilder`，从上下文追加租户后缀。正 TTL 设置有效期，零 TTL 长期保存。键缺失或过期时，`GetJSON` 返回 `cacheredis.ErrMiss`。设置 `YUDAO_REDIS_TEST_ADDR` 指向临时 Redis 实例后，运行 `go test ./cache/redis` 可验证读写、TTL 和租户隔离。
