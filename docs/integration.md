@@ -62,6 +62,10 @@ app := kratos.New(
 _ = app
 ```
 
+本地和 Nacos YAML 可通过 `config.Options{ExpandEnv: true}` 启用环境变量展开，首次加载和热更新都会读取当前进程环境。
+`${NAME}` 在变量缺失时保留原文，`${NAME:default}` 使用默认值。已设置的空变量优先于默认值，默认值可以包含冒号，例如 `${NACOS_ADDR:localhost:8848}`。
+占据整个未加引号值的十进制整数可用于 `port: ${PORT:8080}`，引号内的值仍为字符串。启用该选项会改用环境变量解析，`KratosOpts` 仍可指定自定义 resolver。
+
 ## 3. yudao-gateway 路由配置
 
 Kratos 的 Nacos 注册器会给 HTTP 服务名追加 `.http`。在 `yudao-gateway` 的 `application.yaml`（或 Nacos 动态路由）中使用实际注册名 `demo-server.http`：

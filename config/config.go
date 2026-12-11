@@ -20,6 +20,8 @@ type Options struct {
 	Profile string
 	// ExtraSources 追加的配置源（通常放 Nacos ConfigSource），后者覆盖前者。
 	ExtraSources []kconfig.Source
+	// ExpandEnv 在 YAML 值中展开环境变量占位符，默认关闭。
+	ExpandEnv bool
 	// KratosOpts 透传给 kconfig.New 的其他选项。
 	KratosOpts []kconfig.Option
 }
@@ -42,8 +44,17 @@ func New(opts Options) (kconfig.Config, error) {
 	}
 	sources = append(sources, opts.ExtraSources...)
 
-	kOpts := append([]kconfig.Option{kconfig.WithSource(sources...)}, opts.KratosOpts...)
-	c := kconfig.New(kOpts...)
+	if opts.ExpandEnv {
+		for i, source := range sources {
+			sources[i] = envSource{source}
+		}
+	}
+	kOpts := []kconfig.Option{kconfig.WithSource(sources...)}
+	if opts.ExpandEnv {
+		// Kratos 的默认 resolver 会删除未解析的占位符。
+		kOpts = append(kOpts, kconfig.WithResolver(func(map[string]any) error { return nil }))
+	}
+	c := kconfig.New(append(kOpts, opts.KratosOpts...)...)
 	if err := c.Load(); err != nil {
 		_ = c.Close()
 		return nil, err

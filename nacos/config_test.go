@@ -2,6 +2,11 @@ package nacos
 
 import (
 	"testing"
+	"time"
+
+	kconfig "github.com/go-kratos/kratos/v3/config"
+
+	yconfig "yudao4go.natsuu.top/config"
 
 	"github.com/nacos-group/nacos-sdk-go/v2/clients/config_client"
 	"github.com/nacos-group/nacos-sdk-go/v2/vo"
@@ -70,5 +75,39 @@ func TestConfigSourceOptionalEmpty(t *testing.T) {
 	kvs, err := NewConfigSourceWithClient(fc, "", "a.yaml", WithOptional(true)).Load()
 	if err != nil || len(kvs) != 0 {
 		t.Fatalf("optional empty: %v %+v", err, kvs)
+	}
+}
+
+func TestConfigSourceExpandEnv(t *testing.T) {
+	t.Setenv("YUDAO_NACOS_PORT", "8081")
+	fc := &fakeConfigClient{content: "server:\n  port: ${YUDAO_NACOS_PORT}\n"}
+	cfg, err := yconfig.New(yconfig.Options{
+		Dir: t.TempDir(), ExpandEnv: true,
+		ExtraSources: []kconfig.Source{NewConfigSourceWithClient(fc, "", "demo.yaml")},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cfg.Close()
+	var out struct{ Server struct{ Port int } }
+	if err := cfg.Scan(&out); err != nil || out.Server.Port != 8081 {
+		t.Fatalf("initial port = %d, err = %v", out.Server.Port, err)
+	}
+	updated := make(chan int64, 1)
+	if err := cfg.Watch("server.port", func(_ string, value kconfig.Value) {
+		port, _ := value.Int()
+		updated <- port
+	}); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("YUDAO_NACOS_PORT", "8082")
+	fc.onChange("", DefaultGroup, "demo.yaml", fc.content)
+	select {
+	case port := <-updated:
+		if port != 8082 {
+			t.Fatalf("updated port = %d", port)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("Nacos config update was not observed")
 	}
 }
