@@ -1,6 +1,15 @@
-.PHONY: check test
+.PHONY: check check-example example-integration test
 check:
 	go build ./...
 	go vet ./...
 	go test ./... -race
+
+check-example:
+	cd examples/demo && go build ./...
+	cd examples/demo && go vet ./...
+	cd examples/demo && go test ./... -race
+
+example-integration:
+	docker compose -f docker-compose.test.yml up -d --wait --wait-timeout 120
+	cd examples/demo && go test -count=1 -timeout=5m -tags=integration ./...
 test: check

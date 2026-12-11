@@ -10,6 +10,8 @@
 replace yudao4go.natsuu.top => ../yudao-go
 ```
 
+完整可运行示例见 [examples/demo](../examples/demo)。它使用独立 Go module、本地 `replace`、`application.yaml` + `application-local.yaml`，并覆盖本地直连与 Nacos 两种模式。
+
 ## 2. 典型服务组装代码
 
 完整可编译示例见 [integration_wiring_test.go](../internal/smoke/integration_wiring_test.go)：

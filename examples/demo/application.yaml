@@ -1,0 +1,20 @@
+server:
+  addr: ":8080"
+  version: "1.0.0"
+  tag: ""
+
+system:
+  endpoint: "http://127.0.0.1:48081"
+
+nacos:
+  addr: ""
+  namespace: ""
+  group: ""
+  username: ""
+  password: ""
+  cluster: ""
+  weight: 100
+  timeoutMs: 5000
+  logDir: ""
+  cacheDir: ""
+  logLevel: ""

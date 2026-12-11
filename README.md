@@ -3,7 +3,7 @@
 [![CI](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Craun718/yudao-go/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-`yudao-go` 是面向 `yudao-cloud` 的 Go 公共库。它帮助基于 Kratos v3 的微服务使用 Nacos 注册发现与配置、解析网关注入的登录身份、校验权限、隔离租户数据，并通过服务发现和灰度规则调用内部服务。
+`yudao-go` 是为在 [yudao-cloud](https://github.com/YunaiV/yudao-cloud) 中接入 Go 微服务设计的公共库。目前适配 `yudao-cloud` `v2026.10`（JDK 8/11）。它帮助基于 Kratos v3 的微服务使用 Nacos 注册发现与配置、解析网关注入的登录身份、校验权限、隔离租户数据，并通过服务发现和灰度规则调用内部服务。
 
 ## 快速接入
 
@@ -17,6 +17,8 @@ go get yudao4go.natsuu.top/contract
 ```
 
 在业务代码中导入 `yudao4go.natsuu.top/contract`，即可使用与 `yudao-cloud` 对齐的 `CommonResult[T]`、`PageResult[T]` 和 `LoginUser`。完整服务组装示例见 [接入指南](docs/integration.md) 和 [组装冒烟测试](internal/smoke/integration_wiring_test.go)。
+
+可运行的独立业务服务示例见 [examples/demo](examples/demo)，`yudao-cloud` 源码备份见 [examples/README.md](examples/README.md)。
 
 接入真实环境时，准备可访问的 Nacos 2.x。使用权限、角色或租户远程校验时，还需要可发现的 `system-server`。`login-user` 由可信网关注入，服务入口的信任边界见 [接入约定](docs/conventions.md)。
 
@@ -46,6 +48,7 @@ go get yudao4go.natsuu.top/contract
 - [接入指南](docs/integration.md)
 - [接入约定与规范](docs/conventions.md)
 - [Kratos v3 冒烟结论](docs/kratos-v3-notes.md)
+- [示例与 yudao-cloud 源码备份](examples/README.md)
 
 ## 持续集成
 
