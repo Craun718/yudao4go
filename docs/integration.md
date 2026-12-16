@@ -66,6 +66,18 @@ _ = app
 `${NAME}` 在变量缺失时保留原文，`${NAME:default}` 使用默认值。已设置的空变量优先于默认值，默认值可以包含冒号，例如 `${NACOS_ADDR:localhost:8848}`。
 占据整个未加引号值的十进制整数可用于 `port: ${PORT:8080}`，引号内的值仍为字符串。启用该选项会改用环境变量解析，`KratosOpts` 仍可指定自定义 resolver。
 
+### 使用 bootstrap 启动 HTTP 服务
+
+`bootstrap.Run` 读取本地 YAML，可按 `nacos` 配置启用服务注册和远程配置覆盖。通过 `Options.Setup` 提供的 `scan` 函数，可将合并后的启动配置解码到使用 JSON 字段标签的业务结构体。数据库、图片目录和采集器可以在此初始化。回调返回错误时，服务终止启动。
+
+在 `Options.HTTPMiddleware` 中加入 `loginuser.Server()`，再在 `Setup` 或 `RegisterRoutes` 中调用以下代码，约束调用了 `ctx.Middleware` 的后台路由。
+
+```go
+srv.Use("/api/v1/admin/*", loginuser.RequireUserType(contract.UserTypeAdmin))
+```
+
+默认 HTTP 错误使用 `CommonResult`。可以提供 `Options.ErrorEncoder`，让 `/api/v1` 使用 `errs.Encoder.EncodeDetailError` 返回实际 HTTP 状态和 `{"detail":"..."}`，其余路径调用 `errs.Encoder.EncodeError`。路由未匹配和请求方法不支持也会调用配置的错误编码器。
+
 ## 3. yudao-gateway 路由配置
 
 Kratos 的 Nacos 注册器会给 HTTP 服务名追加 `.http`。在 `yudao-gateway` 的 `application.yaml`（或 Nacos 动态路由）中使用实际注册名 `demo-server.http`：

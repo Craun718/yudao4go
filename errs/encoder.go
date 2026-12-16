@@ -100,6 +100,26 @@ func (e *Encoder) EncodeError(w http.ResponseWriter, r *http.Request, err error)
 	_ = write(w, b)
 }
 
+// EncodeDetailError writes the HTTP error status and a JSON object with a detail
+// field. Business codes outside the HTTP error range map to a generic 500.
+func (e *Encoder) EncodeDetailError(w http.ResponseWriter, r *http.Request, err error) {
+	status, detail := Parse(err)
+	if ke := ToKratos(err); ke != nil {
+		status = int(ke.Code)
+	}
+	if status < 400 || status > 599 {
+		status, detail = contract.InternalServerError.Code, contract.InternalServerError.Msg
+	}
+	if status >= 500 {
+		e.logger.ErrorContext(r.Context(), "handle request failed", "method", r.Method, "path", r.URL.Path, "error", err)
+	}
+	w.Header().Set("Content-Type", contentTypeJSON)
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(struct {
+		Detail string `json:"detail"`
+	}{Detail: detail})
+}
+
 func write(w http.ResponseWriter, b []byte) error {
 	w.Header().Set("Content-Type", contentTypeJSON)
 	w.WriteHeader(http.StatusOK)
