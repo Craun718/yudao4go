@@ -108,3 +108,20 @@ func RequireLogin() middleware.Middleware {
 		}
 	}
 }
+
+// RequireUserType 要求当前请求已登录且用户类型匹配。
+// 在 Server 之后使用。未登录返回 401，类型不匹配返回 403。
+func RequireUserType(userType int) middleware.Middleware {
+	return func(next middleware.Handler) middleware.Handler {
+		return func(ctx context.Context, req any) (any, error) {
+			user, ok := FromContext(ctx)
+			if !ok {
+				return nil, contract.NewServiceError(contract.Unauthorized)
+			}
+			if user.UserType != userType {
+				return nil, contract.NewServiceError(contract.Forbidden)
+			}
+			return next(ctx, req)
+		}
+	}
+}

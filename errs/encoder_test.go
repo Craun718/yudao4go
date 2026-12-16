@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	kerrors "github.com/go-kratos/kratos/v3/errors"
 	khttp "github.com/go-kratos/kratos/v3/transport/http"
 
 	"github.com/Craun718/yudao4go/contract"
@@ -87,4 +88,25 @@ func TestMethodNotAllowed(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	assertJSON(t, rec.Body.String(), `{"code":405,"msg":"请求方法不正确","data":null}`)
+}
+
+func TestEncodeDetailError(t *testing.T) {
+	enc := NewEncoder(WithLogger(slog.New(slog.NewTextHandler(io.Discard, nil))))
+	for _, tt := range []struct {
+		err    error
+		status int
+		body   string
+	}{
+		{contract.NewServiceError(contract.Locked), http.StatusLocked, `{"detail":"请求失败，请稍后重试"}`},
+		{kerrors.New(http.StatusServiceUnavailable, "DEPENDENCY", "internal dependency"), http.StatusServiceUnavailable, `{"detail":"系统异常"}`},
+		{contract.NewServiceError(contract.RepeatedRequests), http.StatusInternalServerError, `{"detail":"系统异常"}`},
+		{errors.New("internal dependency"), http.StatusInternalServerError, `{"detail":"系统异常"}`},
+	} {
+		rec := httptest.NewRecorder()
+		enc.EncodeDetailError(rec, httptest.NewRequest(http.MethodGet, "/", nil), tt.err)
+		if rec.Code != tt.status {
+			t.Errorf("%v: status = %d, want %d", tt.err, rec.Code, tt.status)
+		}
+		assertJSON(t, rec.Body.String(), tt.body)
+	}
 }

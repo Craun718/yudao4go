@@ -6,6 +6,9 @@ import (
 	"net/url"
 )
 
+// UserTypeAdmin 对应 Yudao 后台用户类型。
+const UserTypeAdmin = 2
+
 // LoginUser.Info 中的常用键，对应 Java 的 LoginUser.INFO_KEY_*。
 const (
 	InfoKeyNickname = "nickname"

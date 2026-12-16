@@ -28,7 +28,8 @@ go get github.com/Craun718/yudao4go@v0.1.0
 | `nacos` | 基于 `nacos-sdk-go/v2` 的 Kratos `Registrar`/`Discovery` 与 `config.Source` 封装 |
 | `config` | 按 `application.yaml` -> `application-{profile}.yaml` -> Nacos 顺序加载与合并 |
 | `gray` | 对齐网关 `GrayLoadBalancer` 的按 `version` 与 `tag` 灰度 `selector.NodeFilter` 与入站中间件 |
-| `middleware/loginuser` | 解析网关注入的 `login-user` 头与 `RequireLogin` 中间件 |
+| `middleware/loginuser` | 解析网关注入的 `login-user` 头，提供 `RequireLogin` 与 `RequireUserType` |
+| `bootstrap` | 组装并启动 HTTP 服务，支持 Nacos 配置与注册、业务初始化及 HTTP 扩展 |
 | `middleware/permission` | 对接 `system-server` 的权限/角色校验中间件（带 1 分钟本地缓存） |
 | `middleware/tenant` | 对齐 `TenantSecurityWebFilter` 与 `TenantVisitContextInterceptor` 的多租户中间件 |
 | `rpc` | 基于 Kratos `http.Client` + 服务发现 + 灰度的内部 RPC 客户端（头透传、`CommonResult` 解码、GET 重试） |
